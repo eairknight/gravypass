@@ -1,0 +1,213 @@
+/* ── START OVERLAY ─────────────────────── */
+.start-ov {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 10%, rgba(251, 191, 36, 0.15), transparent 60%),
+              linear-gradient(180deg, #1a0050, #0D0030);
+  overflow: hidden;
+  padding: 20px;
+}
+
+.start-ov .badge {
+  background: rgba(132, 204, 22, 0.15);
+  border: 1px solid rgba(132, 204, 22, 0.4);
+  border-radius: 100px;
+  padding: 6px 16px;
+  font-size: clamp(11px, 3vw, 13px);
+  font-weight: 700;
+  color: var(--lime);
+  margin-bottom: 16px;
+}
+
+.start-ov h1 {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(28px, 8vw, 42px);
+  text-align: center;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.start-ov h1 .earn-line {
+  display: block;
+  background: linear-gradient(90deg, #FBBF24, #F97316, #EC4899, #FBBF24);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: goldpulse 1.5s ease-in-out infinite;
+}
+
+.start-ov .subtitle {
+  color: var(--dim);
+  font-size: clamp(12px, 3.5vw, 14px);
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* Money showcase */
+.money-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  width: 100%;
+  max-width: 340px;
+}
+
+.money-card {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  border-radius: 12px;
+  padding: 10px 6px;
+  text-align: center;
+}
+
+.money-card .amount {
+  font-size: clamp(18px, 5vw, 24px);
+  font-weight: 900;
+  color: var(--lime);
+}
+
+.money-card .desc {
+  font-size: 10px;
+  color: var(--dim);
+  font-weight: 700;
+}
+
+/* How-to steps */
+.how-to {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  width: 100%;
+  max-width: 340px;
+}
+
+.step {
+  flex: 1;
+  text-align: center;
+  padding: 8px 4px;
+  background: rgba(168, 85, 247, 0.08);
+  border-radius: 10px;
+  border: 1px solid rgba(168, 85, 247, 0.15);
+}
+
+.step .step-icon {
+  font-size: 22px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.step .step-text {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--offwhite);
+}
+
+/* Play button */
+.play-btn {
+  background: linear-gradient(135deg, #FBBF24, #F97316, #EC4899);
+  background-size: 200% 200%;
+  animation: goldsweep 2s linear infinite, btnpop 1.6s ease-in-out infinite;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(17px, 5vw, 22px);
+  font-weight: 900;
+  padding: 14px 40px;
+  border: 3px solid rgba(255, 255, 255, 0.4);
+  border-radius: 100px;
+  cursor: pointer;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 6px 30px rgba(251, 191, 36, 0.5), inset 0 -3px 0 rgba(0, 0, 0, 0.15);
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  touch-action: manipulation;
+}
+
+.start-ov .disclaimer {
+  font-size: 10px;
+  color: var(--dim);
+  text-align: center;
+}
+
+/* Dollar bill rain */
+.bill {
+  position: absolute;
+  font-size: 28px;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+/* ── GAME OVER OVERLAY ────────────────── */
+.go-ov {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(13, 0, 48, 0.95);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 20px;
+  gap: 16px;
+}
+
+.go-ov .skull {
+  font-size: 56px;
+  animation: skshk 0.4s ease-in-out 5;
+}
+
+.go-ov h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(28px, 8vw, 38px);
+  color: var(--red);
+}
+
+.go-ov .go-winnings {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(36px, 10vw, 52px);
+  background: linear-gradient(135deg, #FBBF24, #F97316);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.go-ov .go-sub {
+  color: var(--dim);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.go-wallet-btn {
+  background: linear-gradient(135deg, #7C3AED, #EC4899);
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(15px, 4.5vw, 19px);
+  font-weight: 900;
+  padding: 14px 36px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 100px;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(124, 58, 237, 0.5);
+  touch-action: manipulation;
+}
+
+.go-retry-btn {
+  background: transparent;
+  color: var(--dim);
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 24px;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  border-radius: 100px;
+  cursor: pointer;
+  touch-action: manipulation;
+}

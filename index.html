@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#1a0050">
+  <title>GravyPass</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="manifest" href="/manifest.json">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <!-- ═══ AFFILIATE TRACKING SCRIPTS ═══
+       Add your tracking pixels, postback URLs, and cookie scripts below.
+       They load before the game so cookies are set before any redirect.
+       ═══════════════════════════════════ -->
+  <!-- Example: <script src="https://your-network.com/tracking.js"></script> -->
+  <!-- Example: <img src="https://your-network.com/pixel?offer=123" width="1" height="1" style="display:none"> -->
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="logo">GravyPass</div>
+    <div class="nav-r">
+      <div class="lives-row">
+        <span class="heart" id="heart0">&#10084;&#65039;</span>
+        <span class="heart" id="heart1">&#10084;&#65039;</span>
+        <span class="heart" id="heart2">&#10084;&#65039;</span>
+      </div>
+      <button class="mute-btn" id="muteBtn">&#128266;</button>
+      <div class="wallet-badge">&#128176; <span id="walletNum">$0.00</span></div>
+    </div>
+  </nav>
+
+  <!-- SCORE STRIP -->
+  <div class="score-strip">
+    <div><span class="label">Multiplier</span><br><span class="val purple" id="multiplierNum">1.00x</span></div>
+    <div><span class="label">Winnings</span><br><span class="val gold" id="winningsNum">$0.00</span></div>
+    <div><span class="label">Streak</span><br><span class="val" id="streakNum">0</span></div>
+  </div>
+
+  <!-- GAME AREA (PixiJS canvas mounts here) -->
+  <div class="game-area" id="gameArea">
+    <!-- Float CTA -->
+    <div class="float-cta" id="floatCTA" style="display:none">
+      <button class="float-cta-btn" id="floatCTABtn">&#128176; Add to Wallet NOW!</button>
+      <div class="float-cta-arrow">&#9660;</div>
+    </div>
+  </div>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="tick-inner" id="tickerInner"></div>
+  </div>
+
+  <!-- TOAST / ERROR -->
+  <div class="toast" id="toast"></div>
+  <div class="error-flash" id="errorFlash"></div>
+
+  <!-- CASINO ELEMENTS -->
+  <!-- Tier glow border (hot streak / on fire / mega) -->
+  <div class="tier-glow" id="tierGlow" style="display:none"></div>
+  <div class="tier-label" id="tierLabel" style="display:none"></div>
+
+  <!-- Jackpot banner -->
+  <div class="jackpot-banner" id="jackpotBanner" style="display:none">
+    <div class="jackpot-msg" id="jackpotMsg">JACKPOT!</div>
+    <div class="jackpot-slots">
+      <span class="slot-digit">$</span><span class="slot-digit">0</span><span class="slot-digit">.</span><span class="slot-digit">0</span><span class="slot-digit">0</span>
+    </div>
+    <div class="jackpot-amount" id="jackpotAmount">+$0.00</div>
+  </div>
+
+  <!-- Near miss tease -->
+  <div class="near-miss" id="nearMiss" style="display:none">SO CLOSE! Almost hit the jackpot...</div>
+
+  <!-- START OVERLAY -->
+  <div class="start-ov" id="startOv">
+    <!-- Dollar bill rain -->
+    <div class="bill">&#128181;</div><div class="bill">&#128181;</div><div class="bill">&#128181;</div>
+    <div class="bill">&#128181;</div><div class="bill">&#128181;</div><div class="bill">&#128181;</div>
+    <div class="bill">&#128181;</div><div class="bill">&#128181;</div><div class="bill">&#128181;</div>
+    <div class="bill">&#128181;</div><div class="bill">&#128181;</div><div class="bill">&#128181;</div>
+    <div class="bill">&#128181;</div><div class="bill">&#128181;</div><div class="bill">&#128181;</div>
+
+    <div class="badge">&#128184; Real Cash &middot; US Only &middot; Free to Start</div>
+
+    <h1>
+      &#127837; START PLAYING<br>
+      <span class="earn-line">TO EARN $$$$</span>
+      RIGHT NOW!
+    </h1>
+
+    <p class="subtitle">tap falling plates to earn real money</p>
+
+    <div class="money-row">
+      <div class="money-card">
+        <div class="amount">$0.10</div>
+        <div class="desc">per tap</div>
+      </div>
+      <div class="money-card">
+        <div class="amount">500x</div>
+        <div class="desc">max multiplier</div>
+      </div>
+      <div class="money-card">
+        <div class="amount">$50+</div>
+        <div class="desc">top earners</div>
+      </div>
+    </div>
+
+    <div class="how-to">
+      <div class="step">
+        <span class="step-icon">&#127837;</span>
+        <span class="step-text">Plate drops</span>
+      </div>
+      <div class="step">
+        <span class="step-icon">&#128070;</span>
+        <span class="step-text">Tap it!</span>
+      </div>
+      <div class="step">
+        <span class="step-icon">&#128176;</span>
+        <span class="step-text">Earn $$$</span>
+      </div>
+      <div class="step">
+        <span class="step-icon">&#128179;</span>
+        <span class="step-text">Cash out</span>
+      </div>
+    </div>
+
+    <button class="play-btn" id="playBtn">YES! I'M READY &#127881;</button>
+
+    <p class="disclaimer">&#10084;&#65039; &#10084;&#65039; &#10084;&#65039; 3 lives &middot; tap fast &middot; don't miss! &middot; 21+ only</p>
+  </div>
+
+  <!-- GAME OVER OVERLAY -->
+  <div class="go-ov" id="goOv">
+    <div class="skull">&#128128;</div>
+    <h2>Game Over!</h2>
+    <div class="go-winnings" id="goWinnings">$0.00</div>
+    <p class="go-sub">Your total earnings this round</p>
+    <button class="go-wallet-btn" id="goWalletBtn">&#128176; Add to Wallet</button>
+    <button class="go-retry-btn" id="goRetryBtn">&#128260; Try Again</button>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

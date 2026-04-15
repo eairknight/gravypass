@@ -1,0 +1,17 @@
+{
+  "name": "GravyPass",
+  "short_name": "GravyPass",
+  "description": "Tap falling plates to earn real money!",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0D0030",
+  "theme_color": "#1a0050",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64",
+      "type": "image/x-icon"
+    }
+  ]
+}
